@@ -1,0 +1,36 @@
+# Canonical FlySeek-Bench generation configuration.
+env: env_airsim_16
+
+phase: small
+phases:
+  small:       {episodes: 9,      per_difficulty: 3}
+  rlds_sample: {episodes: 100,    per_difficulty: 34}
+  pilot:       {episodes: 1000,   per_difficulty: 334}
+  mid:         {episodes: 30000,  per_difficulty: 10000}
+  large:       {episodes: 120000, per_difficulty: 40000}
+
+difficulty_mix:
+  easy: 1
+  medium: 1
+  hard: 1
+
+seed: 42
+
+render:
+  tick_hz: 20
+  duration_s: 40
+  modalities_stride: 10
+  topdown: true
+
+instruction:
+  llm_backend_config: configs/llm_backend.yaml
+  templates_config: configs/instruction_templates.yaml
+  keep_per_episode: 3
+
+quality:
+  require_validator_pass: true
+  max_failure_rate: 0.01
+  min_visibility_ratio:
+    easy: 0.70
+    medium: 0.70
+    hard: 0.60

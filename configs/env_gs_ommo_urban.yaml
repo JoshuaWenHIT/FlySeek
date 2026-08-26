@@ -1,0 +1,32 @@
+datagen:
+  env:                        "env_gs_ommo_urban"                      # 与文件名/pcd/seg_map/envs目录名保持一致
+  data_type:                  "low_short"                              # 轨迹类型(输出子目录名)
+  freq:                       2                                        # 图像采样频率
+
+traj_map:
+  DilateRadius:               3                                        # 障碍膨胀半径(体素)
+  VoxelWidth:                 1.5                                      # 体素分辨率(米)
+  MapBound:                   [-40, 40, -35, 35, -25, 5]              # 体素图范围, 覆盖ommo-urban稠密点云区(实测xy约±28)
+  LidarDelta:                 [30, 30, 50]                             # 仅AirSim点云扫描用, GS无关
+  pcd_scale_ratio:            1                                        # 点云已是米制(h3dgs auto_reorient), 故为1
+  traj_scale_ratio:           1                                        # 动作与统一坐标系尺度
+  map_elevation:              -21                                      # 地面高度(实测地面≈-15, 楼顶≈-10, +z朝天)
+  min_height_thresh:          6                                        # 离地最小净空; z<(map_elevation+此值)视为地面
+
+seg_map:
+  bev_voxel_size:             5                                        # GS走手动标注, 此项不生效
+
+thread_params:
+  - name: "thread_1"
+    nums: 50                                                          # 先小批量验证, 通过后再调大
+    min_dis: 15                                                        # 距地标最近水平距离(场景半径约30m)
+    max_dis: 35                                                        # 距地标最远水平距离
+    height_min: 22                                                     # 飞行高度=map_elevation+min_height_thresh+此值 => z≈-2
+    height_max: 30                                                     # => z≈6 (贴近训练相机z≈0平面, GS渲染质量最佳)
+    aim_port: 9999
+    listen_port: 9998
+    sim_ip: "127.0.0.1"
+    sim_port: 9000
+    aimlandmark_nums: 1
+    add_takeoff_land: false                                            # GS强制false
+    with_turn: false                                                   # GS强制false

@@ -1,0 +1,93 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environments and secrets
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# IDE and OS
+.idea/
+.vscode/
+.cursor/
+.claude/
+.DS_Store
+Thumbs.db
+
+# Local credentials
+tool_ws/src/ins_gen/gpt_api_config.json
+
+# Generated FlySeek data
+output/
+flyseek_extend/output/
+uav_vln_data/
+tensorflow_dataset/
+checkpoints/
+runs/
+logs/
+*.log
+*.mp4
+*.avi
+
+# Local simulator installations, scene links, and generated maps
+envs/
+scene_data/pcd_map/
+tool_ws/src/pcd_gen/tmp_pcd_map/
+
+# Large generated data, models, archives, and simulator artifacts
+*.pcd
+*.ply
+*.tfrecord
+*.h5
+*.hdf5
+*.parquet
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.pak
+*.uasset
+*.uexp
+*.fbx
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+tool_ws/build/
+tool_ws/install/
+tool_ws/log/
+**/build/
+**/install/
+**/log/
+**/CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+
+# Agent scratch notes and development-process documents
+PLAN.md
+*_PLAN.md
+BACKLOG.md
+*_BACKLOG.md
+NOTES.md
+*_NOTES.md
+
+# Keep source-controlled figures and test fixtures explicit.
+!figures/**/*.png
+!**/tests/fixtures/**/*.png
